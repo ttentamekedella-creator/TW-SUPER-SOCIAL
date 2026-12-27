@@ -16,7 +16,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -38,9 +38,14 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleRelease
 
+      - name: Rename APK
+        run: |
+          mkdir -p apk
+          cp android/app/build/outputs/apk/release/*.apk apk/TW-SUPER-SOCIAL.apk
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: TW-SUPER-SOCIAL-APK
-          path: android/app/build/outputs/apk/release/*.apk
+          path: apk/TW-SUPER-SOCIAL.apk
           if-no-files-found: error

@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "TW SUPER SOCIAL",
+    "slug": "tw-super-social",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon-2.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/icon-2.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon-2.png",
+        "backgroundColor": "#ffffff"
+      }
+    }
+  }
+}

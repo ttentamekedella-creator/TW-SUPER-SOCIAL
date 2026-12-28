@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "SUPER SOCIAL",
+    "slug": "super-social",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon-2.png",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "android": {
+      "package": "com.tw.supersocial",
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO",
+        "READ_MEDIA_IMAGES",
+        "READ_MEDIA_VIDEO"
+      ]
+    },
+    "plugins": [
+      "expo-camera",
+      "expo-image-picker",
+      "expo-video"
+    ]
+  }
+}

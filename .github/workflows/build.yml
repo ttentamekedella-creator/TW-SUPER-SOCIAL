@@ -2,21 +2,17 @@ name: Build TW SUPER SOCIAL APK
 
 on:
   push:
-    branches: [main]
   workflow_dispatch:
-
-permissions:
-  contents: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -27,23 +23,24 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Install dependencies
-        run: |
-          npm install
-          npx expo install expo-camera expo-image-picker expo-video
+      - name: Install packages
+        run: npm install
 
-      - name: Expo Prebuild
+      - name: Install Expo modules
+        run: |
+          npx expo install expo-camera expo-video expo-speech expo-status-bar expo-system-ui
+
+      - name: Generate Android
         run: npx expo prebuild --platform android --no-install --clean
 
       - name: Build APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleRelease
+          ./gradlew assembleRelease --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: TW-SUPER-SOCIAL-APK
-          path: android/app/build/outputs/apk/release/app-release.apk
-          if-no-files-found: error
+          path: android/app/build/outputs/apk/release/*.apk
